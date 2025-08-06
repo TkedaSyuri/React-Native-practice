@@ -1,0 +1,40 @@
+//ラベル画面
+import { router } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { Input, InputField, VStack, Button, ButtonText } from '@gluestack-ui/themed';
+import { useState } from 'react';
+import { ColorPicker } from '../../src/components/ColorPicker';
+
+export default function LabelCreateScreen() {
+  const [labelName, setLabelName] = useState<string>('');
+  const [color, setColor] = useState<string | undefined>(undefined);
+
+  const handleColorPress = (color: string) => {
+    setColor(color);
+  };
+
+  const handleCreatePress = () => {
+    router.dismiss();
+  };
+  return (
+    <View style={styles.container}>
+      <VStack space="lg">
+        <Input variant="underlined" size="md" backgroundColor="$white" borderColor="$warmGray300">
+          <InputField paddingLeft={'$2'} placeholder="ラベル名" onChangeText={setLabelName} />
+        </Input>
+
+        <ColorPicker onPress={handleColorPress} />
+        <Button size="md" action="primary" marginHorizontal={"$4"} onPress={handleCreatePress}>
+          <ButtonText>作成</ButtonText>
+        </Button>
+      </VStack>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#EFEFF4'
+  }
+});
